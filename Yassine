@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EngAI - تعلم الإنجليزية بالذكاء الاصطناعي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Cairo', sans-serif; }
+        .hidden-page { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .gradient-bg { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .streak-fire { animation: fire 0.5s ease infinite; }
+        @keyframes fire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- ============================================ -->
+    <!--                    NAVBAR                     -->
+    <!-- ============================================ -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+                    <span class="text-3xl">📚</span>
+                    <span class="font-bold text-2xl text-emerald-600">EngAI <span class="text-gray-600">العربية</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <button onclick="showPage('levels')" class="text-gray-700 hover:text-emerald-600 font-medium transition">المستويات</button>
+                    <button onclick="showPage('ai-chat')" class="text-gray-700 hover:text-emerald-600 font-medium transition">محادثة AI</button>
+                    <button onclick="showPage('dashboard')" class="text-gray-700 hover:text-emerald-600 font-medium transition">لوحة التحكم</button>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="showPage('login')" class="text-emerald-600 hover:text-emerald-700 font-medium px-4 py-2">دخول</button>
+                    <button onclick="showPage('register')" class="bg-emerald-600 text-white px-5 py-2 rounded-lg hover:bg-emerald-700 transition font-medium">سجل الآن</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!--              PAGE: HOME                      -->
+    <!-- ============================================ -->
+    <div id="home" class="fade-in">
+        <!-- Hero Section -->
+        <section class="gradient-bg text-white py-24 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    تعلم الإنجليزية مع <span class="text-yellow-300">الذكاء الاصطناعي</span> 🤖
+                </h1>
+                <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+                    منصتك الذكية لتعلم الإنجليزية من المستوى A1 إلى B2. مصممة خصيصاً للعرب!
+                    🎯 تعلم - 🎤 تحدث - 📊 تتبع تقدمك
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('levels')" class="bg-white text-emerald-600 text-lg px-10 py-4 rounded-xl hover:bg-gray-100 transition font-bold shadow-lg">
+                        ابدأ التعلم مجاناً 🚀
+                    </button>
+                    <button onclick="showPage('placement')" class="bg-transparent border-2 border-white text-white text-lg px-10 py-4 rounded-xl hover:bg-white/10 transition font-bold">
+                        اختبار تحديد المستوى
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 mt-16 max-w-lg mx-auto">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold">A1-B2</div>
+                        <div class="opacity-80">المستويات</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold">AI</div>
+                        <div class="opacity-80">محادثة ذكية</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold">100%</div>
+                        <div class="opacity-80">عربي</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="py-20 px-4 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">✨ مميزات منصتنا</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gradient-to-br from-emerald-50 to-green-50 p-8 rounded-2xl text-center card-hover transition">
+                        <div class="text-5xl mb-4">🗣️</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">محادثة مع AI</h3>
+                        <p class="text-gray-600">تحدث مع روبوت ذكي يصحح نطقك وجملاك فوراً</p>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl text-center card-hover transition">
+                        <div class="text-5xl mb-4">📊</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">متابعة التقدم</h3>
+                        <p class="text-gray-600">شاهد نقاطك Streak وإنجازاتك يومياً</p>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-2xl text-center card-hover transition">
+                        <div class="text-5xl mb-4">📱</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">يعمل على الجوال</h3>
+                        <p class="text-gray-600">تعلم في أي وقت وأي مكان بتصميم متجاوب</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="py-20 px-4 bg-gray-50">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">🚀 كيف يعمل؟</h2>
+                
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+                        <h3 class="font-bold text-gray-900 mb-2">اختبر مستواك</h3>
+                        <p class="text-gray-600 text-sm">ابدأ باختبار تحديد المستوى</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                        <h3 class="font-bold text-gray-900 mb-2">اختر المستوى</h3>
+                        <p class="text-gray-600 text-sm">من A1 إلى B2 حسبの結果</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                        <h3 class="font-bold text-gray-900 mb-2">تعلم وأتم练习</h3>
+                        <p class="text-gray-600 text-sm">دروس تفاعلية ممتعة</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">4</div>
+                        <h3 class="font-bold text-gray-900 mb-2">تحدث مع AI</h3>
+                        <p class="text-gray-600 text-sm">طبق ما تعلمت فوراً</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-16 px-4 bg-emerald-600">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-white mb-4">🎉 جاهز لبدء رحلتك؟</h2>
+                <p class="text-emerald-100 mb-8 text-lg">انضم لآلاف العرب الذين يتعلمون الإنجليزية يومياً</p>
+                <button onclick="showPage('register')" class="bg-white text-emerald-600 text-xl px-12 py-4 rounded-xl font-bold hover:bg-gray-100 transition inline-block">
+                    سجّل الآن - مجاني! 🎁
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================ -->
+    <!--            PAGE: LEVELS                     -->
+    <!-- ============================================ -->
+    <div id="levels" class="hidden-page">
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">🏆 اختر مستواك</h1>
+                <p class="text-gray-600 text-lg">من المبتدئ إلى المتقدم - هناك مسار لكل طالب</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- A1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition">
+                    <div class="bg-gradient-to-r from-green-400 to-green-500 p-6 text-white">
+                        <h2 class="text-2xl font-bold">A1 - المبتدئ</h2>
+                        <p class="opacity-90">Beginner - Start from zero</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6">✅ التعريف بالنفس - ✅ الأرقام والألوان - ✅ العائلة</p>
+                        <button onclick="showLesson('a1', 'intro')" class="w-full bg-emerald-600 text-white py-3 rounded-lg font-medium hover:bg-emerald-700 transition">
+                            ابدأ الآن مجاناً
+                        </button>
+                    </div>
+                </div>
+
+                <!-- A2 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition">
+                    <div class="bg-gradient-to-r from-blue-400 to-blue-500 p-6 text-white">
+                        <h2 class="text-2xl font-bold">A2 - الأساسي</h2>
+                        <p class="opacity-90">Elementary - Daily situations</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6">✅ التسوق - ✅ السفر - ✅ الطعام</p>
+                        <button onclick="showLesson('a2', 'shopping')" class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+                            ابدأ الآن مجاناً
+                        </button>
+                    </div>
+                </div>
+
+                <!-- B1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition">
+                    <div class="bg-gradient-to-r from-yellow-400 to-orange-500 p-6 text-white">
+                        <h2 class="text-2xl font-bold">B1 - المتوسط</h2>
+                        <p class="opacity-90">Intermediate - Understand discussions</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6">✅ العمل - ✅ الخبرات - ✅ الخطط</p>
+                        <button onclick="showLesson('b1', 'work')" class="w-full bg-yellow-500 text-white py-3 rounded-lg font-medium hover:bg-yellow-600 transition">
+                            ابدأ الآن مجاناً
+                        </button>
+                    </div>
+                </div>
+
+                <!-- B2 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition">
+                    <div class="bg-gradient-to-r from-purple-400 to-purple-600 p-6 text-white">
+                        <h2 class="text-2xl font-bold">B2 - فوق المتوسط</h2>
+                        <p class="opacity-90">Upper Intermediate - Speak fluently</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6">✅ الآراء - ✅ النقاش - ✅ التحليل</p>
+                        <button onclick="showLesson('b2', 'opinions')" class="w-full bg-purple-600 text-white py-3 rounded-lg font-medium hover:bg-purple-700 transition">
+                            ابدأ الآن مجاناً
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--            PAGE: LESSON                     -->
+    <!-- ============================================ -->
+    <div id="lesson" class="hidden-page">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="flex justify-between text-sm text-gray-600 mb-2">
+                    <span>التقدم</span>
+                    <span id="progress-text">1 / 5</span>
+                </div>
+                <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 20%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-white rounded-2xl shadow-lg p-8">
+                <div id="question-content">
+                    <span class="text-sm text-emerald-600 font-medium">سؤال <span id="q-num">1</span></span>
+                    <h2 id="question-text" class="text-2xl font-bold text-gray-900 mt-2 mb-6">
+                        How do you say "مرحبا" in English?
+                    </h2>
+                    
+                    <div id="options" class="space-y-3">
+                        <!-- Options will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div id="result" class="hidden text-center py-8">
+                    <div id="result-icon" class="text-6xl mb-4"></div>
+                    <h3 id="result-title" class="text-2xl font-bold mb-2"></h3>
+                    <p id="result-text" class="text-gray-600 mb-6"></p>
+                    <button onclick="nextQuestion()" class="bg-emerald-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-emerald-700 transition">
+                        السؤال التالي →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between mt-6">
+                <button onclick="showPage('levels')" class="text-gray-600 hover:text-gray-900 font-medium">
+                    ← العودة للمستويات
+                </button>
+                <div class="flex gap-2">
+                    <span class="w-3 h-3 bg-emerald-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-gray-300 rounded-full"></span>
+                    <span class="w-3 h-3 bg-gray-300 rounded-full"></span>
+                    <span class="w-3 h-3 bg-gray-300 rounded-full"></span>
+                    <span class="w-3 h-3 bg-gray-300 rounded-full"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--            PAGE: DASHBOARD                  -->
+    <!-- ============================================ -->
+    <div id="dashboard" class="hidden-page">
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <h1 class="text-3xl font-bold text-gray-900 mb-8">📊 لوحة التحكم</h1>
+
+            <!-- Stats Cards -->
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-orange-400 to-red-500
